@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Green Field Play — Outdoor Fun for Kids</title>
+  <style>
+    :root {
+      --bg: #f4f9f1;
+      --surface: #ffffff;
+      --surface-tint: #e8f5e3;
+      --border: #cde2c5;
+      --text: #1c2b1d;
+      --muted: #4b614d;
+      --grass: #2e8b57;
+      --grass-dark: #1f633d;
+      --sun: #f59e0b;
+      --sky: #0284c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    .brand {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--grass-dark);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--sun);
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      list-style: none;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--grass);
+    }
+
+    /* Hero with Prominent Photo */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2rem;
+      align-items: center;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 1.65rem;
+      margin-bottom: 2.25rem;
+      box-shadow: 0 10px 25px rgba(28, 43, 29, 0.06);
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-photo-frame {
+      width: 100%;
+      height: 460px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: var(--surface-tint);
+    }
+
+    .field-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--surface-tint);
+      color: var(--grass-dark);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 {
+      font-size: 2.1rem;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.9rem;
+      color: var(--text);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn {
+      background: var(--grass);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.7rem 1.25rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: var(--grass-dark);
+    }
+
+    .btn-outline {
+      background: var(--surface-tint);
+      color: var(--grass-dark);
+      border: 1px solid var(--border);
+    }
+
+    .photo-note {
+      margin-top: 0.65rem;
+      font-size: 0.85rem;
+      color: var(--grass-dark);
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    /* Games & Activities Section */
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 1.1rem;
+      color: var(--text);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .chip {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--sun);
+      color: #1c2b1d;
+      border-color: var(--sun);
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .game-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem;
+    }
+
+    .game-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 0.4rem;
+    }
+
+    .game-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .game-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Play Sign-Up Form */
+    .signup-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 1.65rem;
+    }
+
+    .signup-box p {
+      color: var(--muted);
+      margin-bottom: 1.15rem;
+      font-size: 0.95rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.68rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--grass);
+    }
+
+    .signup-msg {
+      margin-top: 0.85rem;
+      font-weight: 700;
+      color: var(--grass-dark);
+      font-size: 0.92rem;
+      min-height: 1.2em;
+    }
+
+    footer {
+      margin-top: 2.25rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="#" class="brand">Meadow<span>Play</span></a>
+      <nav aria-label="Field navigation">
+        <ul>
+          <li><a href="#games">Field Games</a></li>
+          <li><a href="#join">Join Playtime</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <!-- Replace the SVG src below with your own photo file, e.g. src="images/field-kids.jpg" -->
+      <div class="field-photo-frame">
+        <img
+          id="fieldPhoto"
+          alt="Children running and playing together on a sunny green field"
+          src="images/children.jpg"
+        />
+      </div>
+
+      <div>
+        <span class="badge">Outdoor Field Play</span>
+        <h1>Run, laugh, and explore the open field together.</h1>
+        <p>
+          Fresh air, wide green grass, and simple team games give kids room to move, make friends,
+          and stay active outdoors.
+        </p>
+        <div class="btn-row">
+          <button type="button" class="btn" id="uploadPhotoBtn">Upload Photo</button>
+          <a href="#join" class="btn btn-outline">Sign Up for Playtime</a>
+          <input type="file" id="photoFile" accept="image/*" style="display: none;" />
+        </div>
+        <div class="photo-note" id="photoNote"></div>
+      </div>
+    </section>
+
+    <h2 class="section-title" id="games">Field Activities</h2>
+    <div class="filter-bar">
+      <button type="button" class="chip active" data-category="all">All Games</button>
+      <button type="button" class="chip" data-category="team">Team Games</button>
+      <button type="button" class="chip" data-category="active">Running &amp; Movement</button>
+    </div>
+
+    <section class="games-grid" id="gamesGrid">
+      <article class="game-card" data-category="team">
+        <div class="game-tag">Team Game</div>
+        <h3>Friendly Field Football</h3>
+        <p>Short, fun matches focused on passing, teamwork, and taking turns rather than score pressure.</p>
+      </article>
+
+      <article class="game-card" data-category="active">
+        <div class="game-tag">Running &amp; Movement</div>
+        <h3>Relay Dash</h3>
+        <p>Baton or beanbag relays across marked grass lanes that build speed, balance, and cheering.</p>
+      </article>
+
+      <article class="game-card" data-category="team">
+        <div class="game-tag">Team Game</div>
+        <h3>Circle Catch &amp; Toss</h3>
+        <p>A relaxed circle game with soft balls or frisbees great for mixed age groups.</p>
+      </article>
+
+      <article class="game-card" data-category="active">
+        <div class="game-tag">Running &amp; Movement</div>
+        <h3>Grass Obstacle Hop</h3>
+        <p>Skip, jump, and weave around cones set out across a flat patch of lawn.</p>
+      </article>
+    </section>
+
+    <section class="signup-box" id="join">
+      <h2 class="section-title">Afternoon Field Session</h2>
+      <p>Register a child for the next open-field play session.</p>
+      <form id="playForm">
+        <div class="form-grid">
+          <div>
+            <label for="childName">Child's Name</label>
+            <input id="childName" type="text" placeholder="Enter name" required />
+          </div>
+          <div>
+            <label for="ageGroup">Age Group</label>
+            <select id="ageGroup">
+              <option value="6–8 years">6–8 years</option>
+              <option value="9–11 years">9–11 years</option>
+              <option value="12+ years">12+ years</option>
+            </select>
+          </div>
+          <div>
+            <label for="favoriteGame">Favorite Field Game</label>
+            <input id="favoriteGame" type="text" placeholder="e.g. Football or Relay" required />
+          </div>
+        </div>
+        <button type="submit" class="btn">Add to Play List</button>
+        <div class="signup-msg" id="signupMsg"></div>
+      </form>
+    </section>
+
+    <footer>
+      <span>MeadowPlay Field Guide</span>
+      <span>Safe, active outdoor play</span>
+    </footer>
+  </div>
+
+  <script>
+    const uploadPhotoBtn = document.getElementById("uploadPhotoBtn");
+    const photoFile = document.getElementById("photoFile");
+    const fieldPhoto = document.getElementById("fieldPhoto");
+    const photoNote = document.getElementById("photoNote");
+
+    uploadPhotoBtn.addEventListener("click", () => photoFile.click());
+
+    photoFile.addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        fieldPhoto.src = e.target.result;
+        photoNote.textContent = `Showing photo: ${file.name}`;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    const chips = document.querySelectorAll(".chip");
+    const cards = document.querySelectorAll(".game-card");
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        const filter = chip.getAttribute("data-category");
+
+        cards.forEach((card) => {
+          const match = filter === "all" || card.getAttribute("data-category") === filter;
+          card.style.display = match ? "block" : "none";
+        });
+      });
+    });
+
+    const playForm = document.getElementById("playForm");
+    const signupMsg = document.getElementById("signupMsg");
+
+    playForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.getElementById("childName").value.trim();
+      const age = document.getElementById("ageGroup").value;
+      signupMsg.textContent = `${name} (${age}) is added to the afternoon field list.`;
+      playForm.reset();
+    });
+  </script>
+</body>
+</html>
