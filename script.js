@@ -425,13 +425,13 @@ function updateGmailLink() {
   const bodyQuery = bodyText ? `&body=${encodeURIComponent(bodyText)}` : "";
   gmailComposeLink.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(gmailAddress)}&su=${subject}${bodyQuery}`;
 }
-
 if (gmailSubjectSelect) {
   gmailSubjectSelect.addEventListener("change", updateGmailLink);
   document.querySelector("#commentName")?.addEventListener("input", updateGmailLink);
   document.querySelector("#commentMessage")?.addEventListener("input", updateGmailLink);
   updateGmailLink();
 }
+const gmailAddress = "clairenafu003@gmail.com";
 if (commentForm) {
   renderComments();
 
