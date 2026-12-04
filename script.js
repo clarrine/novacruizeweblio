@@ -1,17 +1,19 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const navMenu = document.querySelector(".nav-menu");
 
-menuToggle.addEventListener("click", () => {
-  const open = navMenu.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(open));
-});
-
-navMenu.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navMenu.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
+if (menuToggle && navMenu) {
+  menuToggle.addEventListener("click", () => {
+    const open = navMenu.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(open));
   });
-});
+
+  navMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navMenu.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
 
 const dot = document.querySelector(".cursor-dot");
 const ring = document.querySelector(".cursor-ring");
@@ -27,7 +29,6 @@ if (dot && ring && window.matchMedia("(pointer: fine)").matches) {
     mouseY = event.clientY;
     dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
   });
-
 
   const animateCursor = () => {
     ringX += (mouseX - ringX) * 0.13;
@@ -222,11 +223,13 @@ const paletteObserver = new IntersectionObserver((entries) => {
 
 paletteSections.forEach((section) => paletteObserver.observe(section));
 
-paletteButton.addEventListener("click", () => {
-  paletteIndex = (paletteIndex + 1) % paletteModes.length;
-  paletteButton.textContent = `Palette: ${paletteModes[paletteIndex].name}`;
-  applySectionPalette(currentSectionPalette);
-});
+if (paletteButton) {
+  paletteButton.addEventListener("click", () => {
+    paletteIndex = (paletteIndex + 1) % paletteModes.length;
+    paletteButton.textContent = `Palette: ${paletteModes[paletteIndex].name}`;
+    applySectionPalette(currentSectionPalette);
+  });
+}
 
 const roleTicker = document.querySelector("#roleTickerText");
 const roles = ["Cyber Security", "Graphic Design", "Web Design", "IT Support"];
@@ -246,19 +249,20 @@ const emptyMessage = document.querySelector("#emptyMessage");
 let selectedCategory = "all";
 
 function filterProjects() {
+  if (!projectSearch) return;
   const query = projectSearch.value.trim().toLowerCase();
   let visibleCount = 0;
 
   projectCards.forEach((card) => {
     const categoryMatches = selectedCategory === "all" || card.dataset.category === selectedCategory;
-    const content = `${card.textContent} ${card.dataset.keywords}`.toLowerCase();
+    const content = `${card.textContent} ${card.dataset.keywords || ""}`.toLowerCase();
     const queryMatches = content.includes(query);
     const visible = categoryMatches && queryMatches;
     card.hidden = !visible;
     if (visible) visibleCount += 1;
   });
 
-  emptyMessage.hidden = visibleCount !== 0;
+  if (emptyMessage) emptyMessage.hidden = visibleCount !== 0;
 }
 
 filterButtons.forEach((button) => {
@@ -273,10 +277,16 @@ filterButtons.forEach((button) => {
   });
 });
 
-projectSearch.addEventListener("input", filterProjects);
+if (projectSearch) {
+  projectSearch.addEventListener("input", filterProjects);
+}
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
+  if (
+    event.key === "/" &&
+    projectSearch &&
+    !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)
+  ) {
     event.preventDefault();
     projectSearch.focus();
   }
@@ -297,24 +307,12 @@ document.querySelectorAll(".skill-card").forEach((card) => {
       skillCard.classList.toggle("active", active);
       skillCard.setAttribute("aria-pressed", String(active));
     });
-    skillFocus.textContent = skillDescriptions[card.dataset.skill];
+    if (skillFocus) {
+      skillFocus.textContent = skillDescriptions[card.dataset.skill] || "";
+    }
   });
 });
 
-/* Comments Section Logic */
-const commentForm = document.querySelector("#commentForm");
-const commentsList = document.querySelector("#commentsList");
-const commentStatus = document.querySelector("#commentStatus");
-const STORAGE_KEY = "claire_portfolio_comments_v1";
-
-function loadComments() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    return Array.isArray(saved) ? saved : [];
-  } catch {
-    return [];
-  }
-}
 /* Ash & Ember Dissolve Cycle for About Photo */
 const aboutAshFrame = document.querySelector("#aboutAshFrame");
 const aboutAshCanvas = document.querySelector("#aboutAshCanvas");
@@ -374,6 +372,21 @@ if (aboutAshFrame && aboutAshCanvas && !window.matchMedia("(prefers-reduced-moti
   }, 6500);
 }
 
+/* Comments Section Logic */
+const commentForm = document.querySelector("#commentForm");
+const commentsList = document.querySelector("#commentsList");
+const commentStatus = document.querySelector("#commentStatus");
+const STORAGE_KEY = "claire_portfolio_comments_v1";
+
+function loadComments() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
 function saveComments(items) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
@@ -408,30 +421,7 @@ function renderComments() {
     commentsList.appendChild(article);
   });
 }
-const gmailSubjectSelect = document.querySelector("#gmailSubjectSelect");
-const gmailComposeLink = document.querySelector("#gmailComposeLink");
-const gmailAddress = "clairenafula@gmail.com";
 
-function updateGmailLink() {
-  if (!gmailSubjectSelect || !gmailComposeLink) return;
-  const subject = encodeURIComponent(gmailSubjectSelect.value);
-  const nameVal = document.querySelector("#commentName")?.value.trim() || "";
-  const msgVal = document.querySelector("#commentMessage")?.value.trim() || "";
-  const bodyText = msgVal
-    ? `${msgVal}${nameVal ? `\n\nFrom: ${nameVal}` : ""}`
-    : nameVal
-      ? `Hello Claire, my name is ${nameVal}.`
-      : "";
-  const bodyQuery = bodyText ? `&body=${encodeURIComponent(bodyText)}` : "";
-  gmailComposeLink.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(gmailAddress)}&su=${subject}${bodyQuery}`;
-}
-if (gmailSubjectSelect) {
-  gmailSubjectSelect.addEventListener("change", updateGmailLink);
-  document.querySelector("#commentName")?.addEventListener("input", updateGmailLink);
-  document.querySelector("#commentMessage")?.addEventListener("input", updateGmailLink);
-  updateGmailLink();
-}
-const gmailAddress = "clairenafu003@gmail.com";
 if (commentForm) {
   renderComments();
 
@@ -467,16 +457,45 @@ if (commentForm) {
   });
 }
 
+/* Gmail Subject Chooser */
+const gmailSubjectSelect = document.querySelector("#gmailSubjectSelect");
+const gmailComposeLink = document.querySelector("#gmailComposeLink");
+const gmailAddress = "clairenafu003@gmail.com";
+
+function updateGmailLink() {
+  if (!gmailSubjectSelect || !gmailComposeLink) return;
+  const subject = encodeURIComponent(gmailSubjectSelect.value);
+  const nameVal = document.querySelector("#commentName")?.value.trim() || "";
+  const msgVal = document.querySelector("#commentMessage")?.value.trim() || "";
+  const bodyText = msgVal
+    ? `${msgVal}${nameVal ? `\n\nFrom: ${nameVal}` : ""}`
+    : nameVal
+      ? `Hello Claire, my name is ${nameVal}.`
+      : "";
+  const bodyQuery = bodyText ? `&body=${encodeURIComponent(bodyText)}` : "";
+  gmailComposeLink.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(gmailAddress)}&su=${subject}${bodyQuery}`;
+}
+
+if (gmailSubjectSelect) {
+  gmailSubjectSelect.addEventListener("change", updateGmailLink);
+  document.querySelector("#commentName")?.addEventListener("input", updateGmailLink);
+  document.querySelector("#commentMessage")?.addEventListener("input", updateGmailLink);
+  updateGmailLink();
+}
+
+/* Scroll Progress & Back to Top */
 const scrollProgress = document.querySelector("#scrollProgress");
 const backToTop = document.querySelector("#backToTop");
 
 function updateScrollUI() {
   const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
   const progress = scrollableHeight > 0 ? (window.scrollY / scrollableHeight) * 100 : 0;
-  scrollProgress.style.width = `${progress}%`;
-  backToTop.classList.toggle("show", window.scrollY > 400);
+  if (scrollProgress) scrollProgress.style.width = `${progress}%`;
+  if (backToTop) backToTop.classList.toggle("show", window.scrollY > 400);
 }
 
 window.addEventListener("scroll", updateScrollUI, { passive: true });
 updateScrollUI();
-backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+if (backToTop) {
+  backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+}
